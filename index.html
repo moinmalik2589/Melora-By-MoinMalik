@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="Installable offline-first music player PWA" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Melora — by Moin Malik</title>
+</head>
+<body data-style="vibenote" data-mode="dark" data-accent="pink" data-font="modern">
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MELORA • BY MOIN MALIK</p>
+        <h1 id="pageTitle">Now Playing</h1>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="icon-btn install-btn hidden" aria-label="Install app" title="Install app">⇩</button>
+        <label class="mode-toggle" title="Light / Dark theme">
+          <input id="modeToggle" type="checkbox" aria-label="Toggle light and dark mode" />
+          <span class="mode-track"><span class="mode-thumb">☾</span></span>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section id="homePage" class="page active" aria-label="Home">
+        <article class="hero-player">
+          <div class="cover-wrap">
+            <img id="mainCover" class="main-cover" alt="Current song cover" />
+            <button id="mainFavBtn" class="cover-fav" aria-label="Favorite current song">♡</button>
+          </div>
+          <div class="song-copy">
+            <h2 id="mainSong">Choose a song</h2>
+            <p id="mainArtist">Search the library to begin</p>
+          </div>
+
+          <div id="visualizer" class="visualizer" aria-label="Music animation"></div>
+
+          <div class="timeline">
+            <span id="currentTime">0:00</span>
+            <input id="seek" type="range" min="0" max="100" value="0" aria-label="Song position" />
+            <span id="duration">0:00</span>
+          </div>
+
+          <div class="player-controls">
+            <button id="shuffleBtn" class="round-btn minor" aria-label="Shuffle">↝</button>
+            <button id="prevBtn" class="round-btn" aria-label="Previous song">⏮</button>
+            <button id="playBtn" class="play-btn" aria-label="Play">▶</button>
+            <button id="nextBtn" class="round-btn" aria-label="Next song">⏭</button>
+            <button id="repeatBtn" class="round-btn minor" aria-label="Repeat">↻</button>
+          </div>
+
+          <div class="volume-row">
+            <span>🔈</span>
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" />
+            <span>🔊</span>
+          </div>
+        </article>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div><p class="eyebrow">FOR YOU</p><h3>Indian-first mixes</h3></div>
+            <button id="refreshHomeBtn" class="text-btn">Refresh</button>
+          </div>
+          <div id="homeTracks" class="track-list"></div>
+        </section>
+      </section>
+
+      <section id="discoverPage" class="page" aria-label="Discover music">
+        <div class="search-panel">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search songs, artists, albums…" autocomplete="off" />
+            <button id="clearSearchBtn" type="button" aria-label="Clear search">×</button>
+          </label>
+          <div class="chip-row" id="searchChips">
+            <button data-query="india bollywood">Indian</button>
+            <button data-query="hindi">Hindi</button>
+            <button data-query="punjabi">Punjabi</button>
+            <button data-query="indian classical">Classical</button>
+            <button data-query="pop">English Pop</button>
+            <button data-query="rock">Rock</button>
+          </div>
+        </div>
+
+        <div class="library-tabs" role="tablist">
+          <button class="lib-tab active" data-library="browse">Browse</button>
+          <button class="lib-tab" data-library="favorites">Favorites <span id="favCount">0</span></button>
+          <button class="lib-tab" data-library="downloads">Downloads <span id="downloadCount">0</span></button>
+        </div>
+        <div id="discoverStatus" class="status-line">Popular independent tracks</div>
+        <div id="discoverTracks" class="track-list"></div>
+      </section>
+
+      <section id="profilePage" class="page" aria-label="Profile and settings">
+        <article class="profile-card">
+          <div class="avatar">MM</div>
+          <div><h2>Melora Listener</h2><p>by Moin Malik • Demo account • Firebase will be added last</p></div>
+          <span class="online-pill">Logged in</span>
+        </article>
+
+        <section class="settings-card">
+          <div class="section-heading"><div><p class="eyebrow">APP STYLE</p><h3>Switch the full design</h3></div></div>
+          <div id="styleGrid" class="style-grid">
+            <button data-style="vibenote"><span class="swatch swatch-a"></span><b>VibeNote</b><small>Modern & vibrant</small></button>
+            <button data-style="melodyx"><span class="swatch swatch-b"></span><b>MelodyX</b><small>Clean & minimal</small></button>
+            <button data-style="soundwave"><span class="swatch swatch-c"></span><b>SoundWave</b><small>Dark & immersive</small></button>
+            <button data-style="tuneflow"><span class="swatch swatch-d"></span><b>TuneFlow</b><small>Warm & playful</small></button>
+            <button data-style="harmony"><span class="swatch swatch-e"></span><b>Harmony</b><small>Elegant & stylish</small></button>
+          </div>
+        </section>
+
+        <section class="settings-card settings-grid">
+          <div>
+            <label for="accentSelect">Color theme</label>
+            <select id="accentSelect">
+              <option value="pink">Pink</option><option value="blue">Blue</option><option value="green">Green</option>
+              <option value="orange">Orange</option><option value="purple">Purple</option><option value="red">Red</option>
+            </select>
+          </div>
+          <div>
+            <label for="fontSelect">Font style</label>
+            <select id="fontSelect">
+              <option value="modern">Modern</option><option value="rounded">Rounded</option><option value="classic">Classic</option><option value="compact">Compact</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="settings-card info-list">
+          <div><span>Offline music</span><b id="offlineSummary">0 downloaded</b></div>
+          <div><span>Background playback</span><b>Media Session enabled</b></div>
+          <div><span>Music source</span><b>Audius open music catalog</b></div>
+          <div><span>Authentication</span><b>Demo login for now</b></div>
+        </section>
+      </section>
+    </main>
+
+    <aside id="miniPlayer" class="mini-player hidden" aria-label="Mini music player">
+      <img id="miniCover" alt="Current cover" />
+      <div class="mini-copy"><b id="miniSong">Song</b><span id="miniArtist">Artist</span></div>
+      <div class="mini-bars" id="miniBars"></div>
+      <button id="miniPlayBtn" aria-label="Play or pause">▶</button>
+      <button id="miniNextBtn" aria-label="Next">⏭</button>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn" data-page="discover"><span>⌕</span><small>Music</small></button>
+      <button class="nav-btn active nav-home" data-page="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-btn" data-page="profile"><span>◎</span><small>Profile</small></button>
+    </nav>
+  </div>
+
+  <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
